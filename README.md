@@ -8,9 +8,8 @@ Experimental and test versions of apps for BMW iDrive 7 MGU head units. This is 
 | --- | --- | --- | --- |
 | [**Blitzer Status**](apps/blitzer_status/README.md) | **0.1.0** | Beta | Receives Blitzer.de foreground open/close events sent by iPhone Shortcuts, shows the most recent event, and can optionally draw a thin status line in the instrument-cluster map window. A dedicated network helper opens the CarPlay-side phone port only while the app responds. Starts with the head unit; both link and cluster output are off by default. |
 | [**GameSnacks**](apps/mgu_gamesnacks/README.md) | **0.2.0** | Beta | Four small games (2048, Snake, Blocks, Mines) via touch or iDrive controller, plus a separate web-mirror option using a Raspberry Pi or laptop. Parked only. |
-| [**Heating Comfort**](apps/g21_wheelheat/README.md) | **0.5.1** | Older beta | Automatic seat and steering-wheel heating with BDC/seat-module detection and saved settings. **The main repository already has 0.5.4; this beta package is older.** Installing this app ID from beta may replace the newer main package. |
+| [**Heating Comfort**](apps/g21_wheelheat/README.md) | **0.5.1** | Older beta | Automatic seat and steering-wheel heating with BDC/seat-module detection and saved settings. **The main repository already has 0.5.6; this beta package is older.** Installing this app ID from beta may replace the newer main package. |
 | [**Remote Start Diagnostics**](apps/remote_start_diagnostics/README.md) | **0.2.2** | Experimental / read-only | Checks remote engine start (RES) support: climate and engine signals plus a read-only BDC/DDE/IHKA check (identity, RES menu, DDE RES history, RES fault codes, BDC RES info memory) with a verdict; exports local diagnostic JSON. No engine start/stop commands or coding. |
-
 | [**Audio Diagnostics**](apps/mgu_audio_diagnostics/README.md) | **0.1.3** | Beta / read-only | Displays CarPlay process metadata, AudioManager routes, SmartX, ALSA and PCM client diagnostics. |
 
 ## Install with MGU Store
@@ -24,7 +23,7 @@ Blitzer Status was moved from the main repository without changing its app ID or
 
 **Limits:** An iPhone `Is Closed` automation reports that the app left the foreground; it cannot prove whether Blitzer.de is active in the background. The optional KOMBI indicator reflects only the last received Shortcut event. Hardware behaviour, MGU process autostart and connectivity must be checked on the car. Only operate or configure cluster and entertainment features while safely parked.
 
-Audio Diagnostics requires `idrive7-renderd`, `mgu-inputgate` and `mgu-equalizer-dsp` from the shared ecosystem/main source.
+Audio Diagnostics 0.1.3 was moved from the main repository without changing its app ID or version. Refresh both sources and reinstall from beta if necessary. It requires `idrive7-renderd` 2.1.6, `mgu-inputgate` 1.0.0 and `mgu-equalizer-dsp` 0.2.3 or newer (the main source provides DSP 0.4.2).
 
 ## Build and tests
 
