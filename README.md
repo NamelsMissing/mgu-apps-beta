@@ -11,6 +11,8 @@ Experimental and test versions of apps for BMW iDrive 7 MGU head units. This is 
 | [**Heating Comfort**](apps/g21_wheelheat/README.md) | **0.5.1** | Older beta | Automatic seat and steering-wheel heating with BDC/seat-module detection and saved settings. **The main repository already has 0.5.4; this beta package is older.** Installing this app ID from beta may replace the newer main package. |
 | [**Remote Start Diagnostics**](apps/remote_start_diagnostics/README.md) | **0.2.2** | Experimental / read-only | Checks remote engine start (RES) support: climate and engine signals plus a read-only BDC/DDE/IHKA check (identity, RES menu, DDE RES history, RES fault codes, BDC RES info memory) with a verdict; exports local diagnostic JSON. No engine start/stop commands or coding. |
 
+| [**Audio Diagnostics**](apps/mgu_audio_diagnostics/README.md) | **0.1.3** | Beta / read-only | Displays CarPlay process metadata, AudioManager routes, SmartX, ALSA and PCM client diagnostics. |
+
 ## Install with MGU Store
 
 1. Add the source `namelsmissing/mgu-apps-beta`, branch **main**, in MGU Store → Settings → Sources. The name contains a lowercase **L** after “name”.
@@ -22,6 +24,8 @@ Blitzer Status was moved from the main repository without changing its app ID or
 
 **Limits:** An iPhone `Is Closed` automation reports that the app left the foreground; it cannot prove whether Blitzer.de is active in the background. The optional KOMBI indicator reflects only the last received Shortcut event. Hardware behaviour, MGU process autostart and connectivity must be checked on the car. Only operate or configure cluster and entertainment features while safely parked.
 
+Audio Diagnostics requires `idrive7-renderd`, `mgu-inputgate` and `mgu-equalizer-dsp` from the shared ecosystem/main source.
+
 ## Build and tests
 
 The BMW OAP SDK is **not** distributed here. The store uses `tools/build_store_app.py` and the provided kit. Autostart-capable apps preserve `mguAppStartType` in the generated package metadata.
@@ -31,6 +35,8 @@ node tests/blitzer_status.test.js
 node tests/blitzer_status_net.test.js
 node tests/blitzer_status_autostart.test.js
 node tests/gamesnacks.test.js
+node tests/mgu_audio_diagnostics.test.js
+node tests/mgu_audio_manager.test.js
 for t in tests/wheelheat_*.test.js; do node --test "$t"; done
 python3 -m pytest tests/test_gamesnacks_mirror.py
 ```
